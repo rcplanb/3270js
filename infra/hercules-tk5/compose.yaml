@@ -8,7 +8,9 @@ services:
     build: .
     image: tk5-hercules-runtime:local
     container_name: tk5
-    restart: unless-stopped
+    # Set RESTART_POLICY=no in .env to leave TK5 stopped after a reboot (it
+    # IPLs as soon as it starts), so it only comes up when someone starts it.
+    restart: "${RESTART_POLICY:-unless-stopped}"
     init: true
     user: "${TK5_UID:-1000}:${TK5_GID:-1000}"
     stop_grace_period: 60s
